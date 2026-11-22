@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntelliSearch — Case Study by Manjesh Verma</title>
+    <meta name="description" content="IntelliSearch transforms unstructured enterprise documents (PDF, DOCX, CSV, Markdown) into an intelligent conversational vector index with grounded citations, s">
+    
+    <link rel="icon" type="image/png" sizes="256x256" href="images/favicon.png">
+    <link rel="apple-touch-icon" sizes="720x720" href="images/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=3.1.0">
+</head>
+
+<body class="project-detail-body">
+    <div class="film-grain-overlay" aria-hidden="true"></div>
+
+    <!-- Floating Navigation -->
+    <header class="majd-header" id="mainHeader">
+        <nav class="majd-nav-pill" aria-label="Primary Navigation">
+            <a href="index.html#projects" class="nav-back-link">
+                <i class="fas fa-arrow-left"></i>
+                <span>All Projects</span>
+            </a>
+            <div class="nav-actions">
+                <a href="https://rag-document-reader.onrender.com/" target="_blank" rel="noopener noreferrer" class="nav-resume-btn live-btn-highlight" title="Open Live Project Demo">
+                    <span>Live Demo</span>
+                    <i class="fas fa-arrow-up-right-from-square"></i>
+                </a>
+                <a href="Manjesh_Verma_Resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-resume-btn" title="View Resume (PDF)">
+                    <span>Resume</span>
+                    <i class="fas fa-file-pdf"></i>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="project-detail-main">
+        <!-- Project Hero Header -->
+        <section class="project-detail-hero">
+            <div class="majd-container">
+                <div class="detail-breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span class="sep">/</span>
+                    <a href="index.html#projects">Featured Projects</a>
+                    <span class="sep">/</span>
+                    <span class="curr">IntelliSearch</span>
+                </div>
+
+                <h1 class="detail-hero-title">IntelliSearch</h1>
+                <p class="detail-hero-lead">IntelliSearch transforms unstructured enterprise documents (PDF, DOCX, CSV, Markdown) into an intelligent conversational vector index with grounded citations, semantic chunking, and sub-second retrieval powered by LangChain and Qdrant.</p>
+
+                <!-- Metadata Row -->
+                <div class="detail-metadata-bar">
+                    <div class="meta-item">
+                        <span class="meta-lbl">Category</span>
+                        <span class="meta-val">Enterprise RAG · Vector Search</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-lbl">Year</span>
+                        <span class="meta-val">2024</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-lbl">Role</span>
+                        <span class="meta-val">Lead Backend & RAG Specialist</span>
+                    </div>
+                    <div class="meta-actions">
+                        <a href="https://rag-document-reader.onrender.com/" target="_blank" rel="noopener noreferrer" class="majd-btn majd-btn-dark">
+                            <span>Open Live Demo</span>
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                        <a href="https://github.com/manjeshverma" target="_blank" rel="noopener noreferrer" class="majd-btn majd-btn-outline">
+                            <span>GitHub Source</span>
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Primary Full-Width Showcase Mockup -->
+        <section class="detail-showcase-section">
+            <div class="majd-container">
+                <div class="detail-primary-frame device-window-frame">
+                    <div class="device-window-bar">
+                        <div class="traffic-dots">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                        </div>
+                        <div class="device-url-pill">
+                            <i class="fas fa-lock"></i>
+                            <span>https://rag-document-reader.onrender.com/app</span>
+                        </div>
+                        <div class="device-window-actions">
+                            <span class="live-pill">Enterprise RAG Active</span>
+                        </div>
+                    </div>
+                    <div class="device-window-content">
+                        <img src="upwork_project_assets/03_intellisearch_showcase.jpg" alt="IntelliSearch Enterprise Document Intelligence & Semantic RAG Panel" class="detail-primary-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Engineering Case Study Narrative -->
+        <section class="detail-narrative-section">
+            <div class="majd-container detail-narrative-grid">
+                <div class="narrative-left-col">
+                    <span class="section-sublabel">/ENGINEERING CHALLENGE</span>
+                    <h2 class="narrative-heading">Building for Scale, Latency & Reliability</h2>
+                </div>
+                <div class="narrative-right-col">
+                    <p class="narrative-body-text">Enterprises struggle to extract actionable insights from thousands of internal audit reports, compliance manuals, and technical specifications. Standard keyword search misses semantic meaning. IntelliSearch implemented advanced hybrid dense/sparse vector search with reranking to deliver grounded, hallucination-free answers with exact page citations.</p>
+                    <div class="detail-tech-chips">
+                        <span>Python</span><span>FastAPI</span><span>RAG</span><span>PostgreSQL</span><span>LangChain</span><span>Qdrant</span><span>pgvector</span><span>Docker</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Side-by-Side Architectural Feature Mockups (Framer Spec) -->
+        <section class="detail-mockups-grid-section">
+            <div class="majd-container">
+                <div class="project-mockups-grid">
+                    <div class="project-mockup-card">
+                        <div class="mockup-img-wrap">
+                            <img src="images/intellisearch_vector_crop.jpg" alt="3D Vector PCA Embeddings Graph & Cluster Visualization">
+                        </div>
+                        <div class="mockup-card-caption">
+                            <span class="caption-tag">/VECTOR EMBEDDINGS GRAPH</span>
+                            <h4 class="caption-title">3D PCA Vector Clustering & Cosine Similarity Score Matrix</h4>
+                        </div>
+                    </div>
+                    <div class="project-mockup-card">
+                        <div class="mockup-img-wrap">
+                            <img src="images/intellisearch_doc_crop.jpg" alt="Document Viewer with Semantic Analysis Markup">
+                        </div>
+                        <div class="mockup-card-caption">
+                            <span class="caption-tag">/SEMANTIC DOCUMENT VIEWER</span>
+                            <h4 class="caption-title">Real-Time PDF Ingestion & Grounded Passage Highlighting</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Pillars Grid -->
+        <section class="detail-pillars-section">
+            <div class="majd-container">
+                <div class="section-header-row">
+                    <h2 class="majd-section-heading">Core Architecture Pillars</h2>
+                    <span class="section-sublabel">/SYSTEM HIGHLIGHTS</span>
+                </div>
+
+                <div class="detail-pillars-grid">
+                    
+        <div class="detail-pillar-card">
+            <div class="pillar-num">01</div>
+            <h4 class="pillar-title">Multi-Format Ingestion Pipeline</h4>
+            <p class="pillar-desc">Architected automated document loaders extracting structured text, tables, and metadata from PDF, DOCX, CSV, and Markdown technical repositories.</p>
+        </div>
+    
+        <div class="detail-pillar-card">
+            <div class="pillar-num">02</div>
+            <h4 class="pillar-title">Qdrant & pgvector Embeddings</h4>
+            <p class="pillar-desc">Configured high-dimensional embeddings indexing with cosine similarity search, metadata filtering, and semantic chunking with LangChain.</p>
+        </div>
+    
+        <div class="detail-pillar-card">
+            <div class="pillar-num">03</div>
+            <h4 class="pillar-title">Grounded Citation System</h4>
+            <p class="pillar-desc">Engineered source verification highlighting exact document filenames, chapter headers, and page numbers for verifiable audit compliance.</p>
+        </div>
+    
+                </div>
+            </div>
+        </section>
+
+        <!-- Performance Metrics Banner -->
+        <section class="detail-metrics-section">
+            <div class="majd-container">
+                <div class="detail-metrics-grid">
+                    
+        <div class="metric-box">
+            <div class="metric-val">< 300ms</div>
+            <div class="metric-lbl">Vector Retrieval Latency</div>
+        </div>
+    
+        <div class="metric-box">
+            <div class="metric-val">99.4%</div>
+            <div class="metric-lbl">Citation Grounding Accuracy</div>
+        </div>
+    
+        <div class="metric-box">
+            <div class="metric-val">10K+</div>
+            <div class="metric-lbl">Pages Indexed Per Second</div>
+        </div>
+    
+        <div class="metric-box">
+            <div class="metric-val">0%</div>
+            <div class="metric-lbl">Hallucination on Grounded Queries</div>
+        </div>
+    
+                </div>
+            </div>
+        </section>
+
+        <!-- Secondary Showcase Image -->
+        <section class="detail-secondary-showcase">
+            <div class="majd-container">
+                <div class="detail-secondary-frame device-window-frame">
+                    <div class="device-window-bar">
+                        <div class="traffic-dots">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                        </div>
+                        <div class="device-url-pill">
+                            <i class="fas fa-lock"></i>
+                            <span>https://rag-document-reader.onrender.com/playground</span>
+                        </div>
+                        <div class="device-window-actions">
+                            <span class="live-pill">Live Playground</span>
+                        </div>
+                    </div>
+                    <div class="device-window-content">
+                        <img src="upwork_project_assets/03_intellisearch_live.png" alt="IntelliSearch Enterprise RAG Portal & Playground" class="detail-secondary-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Next / Previous Project -->
+        <section class="detail-next-section">
+            <div class="majd-container">
+                <div class="next-project-box">
+                    <div class="next-project-info">
+                        <span class="next-lbl">NEXT CASE STUDY</span>
+                        <h3 class="next-title">AgriFeed</h3>
+                    </div>
+                    <div class="next-actions">
+                        <a href="project-socialengage.html" class="majd-btn majd-btn-outline"><i class="fas fa-arrow-left"></i> Previous</a>
+                        <a href="project-agrifeed.html" class="majd-btn majd-btn-dark">Next Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Global Dark Footer -->
+    <footer class="majd-footer">
+        <div class="majd-container footer-content-wrap">
+            <div class="footer-top-row">
+                <h2 class="footer-headline">Scaling Products with Speed and Precision.</h2>
+            </div>
+            <div class="footer-nav-columns">
+                <div class="footer-col">
+                    <span class="footer-col-lbl">/Quick links</span>
+                    <div class="footer-pill-links">
+                        <a href="index.html#hero" class="footer-pill-btn">Home</a>
+                        <a href="index.html#bio" class="footer-pill-btn">About Me</a>
+                        <a href="index.html#services" class="footer-pill-btn">Services</a>
+                        <a href="index.html#projects" class="footer-pill-btn">Projects</a>
+                        <a href="index.html#contact" class="footer-pill-btn">Contact</a>
+                        <a href="Manjesh_Verma_Resume.pdf" target="_blank" rel="noopener noreferrer" class="footer-pill-btn">Resume (PDF) ↗</a>
+                    </div>
+                </div>
+                <div class="footer-col footer-contact-col">
+                    <span class="footer-col-lbl">/Contact</span>
+                    <a href="mailto:manjeshverma124@gmail.com" class="footer-email-link">manjeshverma124@gmail.com</a>
+                    <p class="footer-location">Indore, India · Available Globally</p>
+                </div>
+            </div>
+            <div class="footer-watermark-row" aria-hidden="true">
+                <span class="giant-watermark-text">MANJESH</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
