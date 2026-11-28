@@ -63,84 +63,176 @@ document.addEventListener('DOMContentLoaded', () => {
   const avatarWrap = document.getElementById('heroAvatarWrap');
   const portraitCard = document.getElementById('heroPortraitCard');
   const heroBioMaster = document.getElementById('heroBioMaster');
+  const stickyTrack = document.getElementById('stickyAvatarTrack');
+  const bioCenterGap = document.querySelector('.bio-center-gap');
+
+  const isMobile = () => window.innerWidth <= 860;
 
   if (avatarWrap && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     gsap.set(avatarWrap, { transformPerspective: 1200 });
 
-    // Setup 100% Scroll-Scrubbed 3D Flip & Scale Timeline across Hero -> Bio
-    const scrollFlipTl = gsap.timeline({
-      scrollTrigger: {
-        trigger: heroBioMaster || '#hero',
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.8, // Smooth spring-like damping interpolation
-        invalidateOnRefresh: true
+    let heroFlipTl = null;
+    let listenersAttached = false;
+    let hasGyroData = false;
+
+    function getMobileTrackMetrics() {
+      if (!heroBioMaster || !bioCenterGap) {
+        return { trackHeight: null, scrollDist: 700 };
       }
+      const masterRect = heroBioMaster.getBoundingClientRect();
+      const gapRect = bioCenterGap.getBoundingClientRect();
+      const gapCenterInMaster = (gapRect.top - masterRect.top) + (gapRect.height / 2);
+      const maxH = heroBioMaster.offsetHeight;
+      const trackHeight = Math.min(Math.round(gapCenterInMaster + window.innerHeight / 2), maxH);
+      const scrollDist = Math.max(320, trackHeight - window.innerHeight);
+      return { trackHeight, scrollDist };
+    }
+
+    function syncStickyTrackHeight() {
+      if (!stickyTrack) return;
+      if (isMobile()) {
+        const { trackHeight } = getMobileTrackMetrics();
+        if (trackHeight) stickyTrack.style.height = trackHeight + 'px';
+      } else {
+        stickyTrack.style.height = '';
+      }
+    }
+
+    function setupHeroAnimation() {
+      if (heroFlipTl) {
+        if (heroFlipTl.scrollTrigger) heroFlipTl.scrollTrigger.kill();
+        heroFlipTl.kill();
+        heroFlipTl = null;
+      }
+
+      syncStickyTrackHeight();
+      gsap.set(['.avatar-front', '.avatar-back'], { clearProps: 'transform' });
+
+      const mobile = isMobile();
+      const startScale = mobile ? 0.58 : 0.52;
+      const startY = mobile ? 40 : 130;
+
+      heroFlipTl = gsap.timeline({
+        scrollTrigger: {
+          id: 'heroFlipST',
+          trigger: heroBioMaster || '#hero',
+          start: 'top top',
+          end: mobile
+            ? () => '+=' + getMobileTrackMetrics().scrollDist
+            : 'bottom bottom',
+          scrub: mobile ? 0.6 : 0.8,
+          invalidateOnRefresh: true,
+          onRefresh: syncStickyTrackHeight
+        }
+      });
+
+      // Front Face (Grayscale Portrait): 0° -> 180°, scaled up and centered into Bio
+      heroFlipTl.fromTo('.avatar-front',
+        { rotateY: 0, scale: startScale, y: startY, transformPerspective: 1200, transformOrigin: '50% 50%' },
+        { rotateY: 180, scale: 1.0, y: 0, ease: 'power1.inOut' },
+        0
+      );
+
+      // Back Face (Full-Color Portrait): -180° -> 0°, revealed in Bio
+      heroFlipTl.fromTo('.avatar-back',
+        { rotateY: -180, scale: startScale, y: startY, transformPerspective: 1200, transformOrigin: '50% 50%' },
+        { rotateY: 0, scale: 1.0, y: 0, ease: 'power1.inOut' },
+        0
+      );
+
+      // Interactive 3D tilt (desktop mouse + mobile touch/gyro)
+      if (portraitCard && !listenersAttached) {
+        listenersAttached = true;
+
+        portraitCard.addEventListener('mousemove', (e) => {
+          const rect = portraitCard.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          gsap.to(portraitCard, {
+            rotateX: -(y / rect.height) * 12,
+            rotateY: (x / rect.width) * 12,
+            duration: 0.3,
+            ease: 'power1.out',
+            overwrite: 'auto'
+          });
+        });
+
+        portraitCard.addEventListener('mouseleave', () => {
+          gsap.to(portraitCard, {
+            rotateX: 0,
+            rotateY: 0,
+            duration: 0.6,
+            ease: 'power2.out',
+            overwrite: 'auto'
+          });
+        });
+
+        portraitCard.addEventListener('touchmove', (e) => {
+          if (hasGyroData) return;
+          const touch = e.touches[0];
+          const rect = portraitCard.getBoundingClientRect();
+          const x = touch.clientX - rect.left - rect.width / 2;
+          const y = touch.clientY - rect.top - rect.height / 2;
+          gsap.to(portraitCard, {
+            rotateX: -(y / rect.height) * 12,
+            rotateY: (x / rect.width) * 12,
+            duration: 0.3,
+            ease: 'power1.out',
+            overwrite: 'auto'
+          });
+        }, { passive: true });
+
+        portraitCard.addEventListener('touchend', () => {
+          if (hasGyroData) return;
+          gsap.to(portraitCard, {
+            rotateX: 0,
+            rotateY: 0,
+            duration: 0.7,
+            ease: 'power2.out',
+            overwrite: 'auto'
+          });
+        }, { passive: true });
+
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+          window.addEventListener('deviceorientation', (e) => {
+            if (!isMobile() || e.beta === null || e.gamma === null) return;
+            hasGyroData = true;
+            const beta = Math.min(Math.max(e.beta, -30), 30);
+            const gamma = Math.min(Math.max(e.gamma, -30), 30);
+            gsap.to(portraitCard, {
+              rotateX: -(beta / 30) * 12,
+              rotateY: (gamma / 30) * 12,
+              duration: 0.5,
+              ease: 'power2.out',
+              overwrite: 'auto'
+            });
+          }, { passive: true });
+        }
+      }
+    }
+
+    setupHeroAnimation();
+
+    window.addEventListener('load', () => {
+      syncStickyTrackHeight();
+      ScrollTrigger.refresh();
     });
 
-    // Front Face (Grayscale Portrait): 0° -> 180°, scale 0.52 -> 1.0, y: 130px -> 0px
-    scrollFlipTl.fromTo('.avatar-front',
-      {
-        rotateY: 0,
-        scale: 0.52,
-        y: 130,
-        transformPerspective: 1200,
-        transformOrigin: '50% 50%'
-      },
-      {
-        rotateY: 180,
-        scale: 1.0,
-        y: 0,
-        ease: 'power1.inOut'
-      },
-      0
-    );
-
-    // Back Face (Full-Color Portrait): -180° -> 0°, scale 0.52 -> 1.0, y: 130px -> 0px
-    scrollFlipTl.fromTo('.avatar-back',
-      {
-        rotateY: -180,
-        scale: 0.52,
-        y: 130,
-        transformPerspective: 1200,
-        transformOrigin: '50% 50%'
-      },
-      {
-        rotateY: 0,
-        scale: 1.0,
-        y: 0,
-        ease: 'power1.inOut'
-      },
-      0
-    );
-
-    // Interactive cursor 3D tilt on hover
-    if (portraitCard) {
-      portraitCard.addEventListener('mousemove', (e) => {
-        const rect = portraitCard.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        const rotateX = -(y / rect.height) * 12;
-        const rotateY = (x / rect.width) * 12;
-        gsap.to(portraitCard, {
-          rotateX: rotateX,
-          rotateY: rotateY,
-          duration: 0.3,
-          ease: 'power1.out',
-          overwrite: 'auto'
-        });
-      });
-
-      portraitCard.addEventListener('mouseleave', () => {
-        gsap.to(portraitCard, {
-          rotateX: 0,
-          rotateY: 0,
-          duration: 0.6,
-          ease: 'power2.out',
-          overwrite: 'auto'
-        });
-      });
-    }
+    let lastMobile = isMobile();
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const nowMobile = isMobile();
+        if (nowMobile !== lastMobile) {
+          lastMobile = nowMobile;
+          setupHeroAnimation();
+        } else {
+          syncStickyTrackHeight();
+        }
+        ScrollTrigger.refresh();
+      }, 100);
+    }, { passive: true });
   }
 
   // ------------------------------------------------------------------------
